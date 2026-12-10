@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#19213B">
+  <title>Happy Birthday, Kanna!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <svg class="sticker-definitions" aria-hidden="true" focusable="false">
+    <symbol id="sticker-heart" viewBox="0 0 64 64">
+      <path d="M32 55S7 40 7 22C7 8 25 4 32 19 39 4 57 8 57 22c0 18-25 33-25 33Z" fill="#E5173F" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M19 19c2-4 6-5 9-3" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="sticker-star" viewBox="0 0 64 64">
+      <path d="m32 5 7 18 19 1-15 12 5 19-16-11-16 11 5-19L6 24l19-1Z" fill="#19213B" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round"/>
+      <circle cx="32" cy="31" r="4" fill="#E5173F"/>
+    </symbol>
+    <symbol id="sticker-balloon" viewBox="0 0 64 64">
+      <path d="M32 6c-13 0-20 11-20 24 0 12 8 21 20 21s20-9 20-21C52 17 45 6 32 6Z" fill="#19213B" stroke="#FFFFFF" stroke-width="5"/>
+      <path d="m27 51 5 6 5-6M32 57c2 2 3 4 2 6" fill="none" stroke="#000000" stroke-width="3" stroke-linecap="round"/>
+      <path d="M21 19c2-4 5-6 9-7" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="sticker-gift" viewBox="0 0 64 64">
+      <path d="M10 28h44v30H10z" fill="#19213B" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M7 21h50v12H7zM29 22h8v36h-8z" fill="#E5173F" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M32 20C17 23 14 8 23 8c6 0 9 7 9 12Zm0 0c15 3 18-12 9-12-6 0-9 7-9 12Z" fill="#19213B" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="sticker-cake" viewBox="0 0 64 64">
+      <path d="M8 34c0-7 10-10 24-10s24 3 24 10v19H8Z" fill="#E5173F" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M8 37c5 0 5 6 10 6s5-6 10-6 5 6 10 6 5-6 10-6 5 6 8 6" fill="none" stroke="#FFFFFF" stroke-width="4"/>
+      <path d="M8 53h48v7H8zM23 23V9m18 14V9" stroke="#19213B" stroke-width="5" stroke-linecap="round"/>
+      <path d="M20 8c0-5 6-5 6 0s-6 5-6 0Zm18 0c0-5 6-5 6 0s-6 5-6 0Z" fill="#19213B" stroke="#FFFFFF" stroke-width="2"/>
+    </symbol>
+  </svg>
+  <canvas id="celebration-canvas" aria-hidden="true"></canvas>
+
+  <button class="music-toggle" id="music-toggle" type="button" aria-label="Play background music" aria-pressed="false">
+    <span aria-hidden="true">♫</span>
+  </button>
+  <p class="music-status" id="music-status" role="status" aria-live="polite"></p>
+  <audio id="background-music" src="audio/music.mp3" loop preload="none"></audio>
+
+  <main>
+    <section class="screen pin-screen active" data-screen="1" aria-hidden="false" aria-labelledby="pin-title">
+      <div class="birthday-stickers" aria-hidden="true">
+        <span class="sticker sticker-one"><svg viewBox="0 0 64 64"><use href="#sticker-heart"></use></svg></span>
+        <span class="sticker sticker-two"><svg viewBox="0 0 64 64"><use href="#sticker-star"></use></svg></span>
+        <span class="sticker sticker-three"><svg viewBox="0 0 64 64"><use href="#sticker-balloon"></use></svg></span>
+        <span class="sticker sticker-four"><svg viewBox="0 0 64 64"><use href="#sticker-gift"></use></svg></span>
+      </div>
+      <div class="ambient-floats" aria-hidden="true">
+        <span>♥</span><span>✦</span><span>♥</span><span>✧</span><span>♥</span><span>✦</span>
+      </div>
+      <div class="pin-content">
+        <div class="lock-icon" aria-hidden="true"><span></span></div>
+        <p class="eyebrow">A little surprise, just for you</p>
+        <h1 id="pin-title">Hey Kanna<br>Enter the secret PIN to unlock your surprise</h1>
+        <div class="pin-dots" id="pin-dots" aria-label="Four digit PIN">
+          <span class="pin-dot"></span><span class="pin-dot"></span>
+          <span class="pin-dot"></span><span class="pin-dot"></span>
+        </div>
+        <p class="pin-message" id="pin-message" aria-live="polite"></p>
+        <div class="keypad" id="keypad" aria-label="PIN keypad">
+          <button type="button" data-key="1">1</button>
+          <button type="button" data-key="2">2</button>
+          <button type="button" data-key="3">3</button>
+          <button type="button" data-key="4">4</button>
+          <button type="button" data-key="5">5</button>
+          <button type="button" data-key="6">6</button>
+          <button type="button" data-key="7">7</button>
+          <button type="button" data-key="8">8</button>
+          <button type="button" data-key="9">9</button>
+          <span aria-hidden="true"></span>
+          <button type="button" data-key="0">0</button>
+          <button type="button" data-key="backspace" aria-label="Delete last digit">⌫</button>
+        </div>
+        <p class="pin-hint">Hint: the year we were born</p>
+      </div>
+    </section>
+
+    <section class="screen welcome-screen" data-screen="2" aria-hidden="true" aria-labelledby="welcome-title">
+      <div class="birthday-stickers" aria-hidden="true">
+        <span class="sticker sticker-one"><svg viewBox="0 0 64 64"><use href="#sticker-cake"></use></svg></span>
+        <span class="sticker sticker-two"><svg viewBox="0 0 64 64"><use href="#sticker-balloon"></use></svg></span>
+        <span class="sticker sticker-three"><svg viewBox="0 0 64 64"><use href="#sticker-gift"></use></svg></span>
+        <span class="sticker sticker-four"><svg viewBox="0 0 64 64"><use href="#sticker-star"></use></svg></span>
+      </div>
+      <div class="balloons" aria-hidden="true">
+        <span class="balloon balloon-blue"></span><span class="balloon balloon-red"></span>
+        <span class="balloon balloon-white"></span><span class="balloon balloon-red"></span>
+        <span class="balloon balloon-blue"></span>
+      </div>
+      <div class="welcome-content">
+        <p class="eyebrow">Today is all about you</p>
+        <h1 class="birthday-title" id="welcome-title">Happy Birthday Tharun Kumar</h1>
+        <p class="birthday-subtitle">My Kanna is 24 today</p>
+        <div class="birthday-emblem" aria-hidden="true">
+          <span class="emblem-age">24</span>
+          <span class="emblem-caption">A YEAR MORE TO LOVE YOU</span>
+          <span class="emblem-heart">♥</span>
+        </div>
+        <button class="pill-button blue-button" type="button" data-go="3">Let's cut the cake</button>
+      </div>
+    </section>
+
+    <section class="screen cake-screen" data-screen="3" aria-hidden="true" aria-labelledby="cake-title">
+      <div class="birthday-stickers" aria-hidden="true">
+        <span class="sticker sticker-one"><svg viewBox="0 0 64 64"><use href="#sticker-star"></use></svg></span>
+        <span class="sticker sticker-two"><svg viewBox="0 0 64 64"><use href="#sticker-heart"></use></svg></span>
+        <span class="sticker sticker-three"><svg viewBox="0 0 64 64"><use href="#sticker-gift"></use></svg></span>
+        <span class="sticker sticker-four"><svg viewBox="0 0 64 64"><use href="#sticker-balloon"></use></svg></span>
+      </div>
+      <div class="screen-inner cake-content">
+        <p class="eyebrow">Make a wish, Kanna</p>
+        <h1 id="cake-title">A birthday wish for you</h1>
+        <p class="swipe-prompt" id="swipe-prompt">Kanna, make a wish in 10 seconds.</p>
+        <div class="wish-countdown" id="wish-countdown" aria-live="polite">
+          <span id="wish-seconds">10</span>
+          <small>Make a wish, Kanna</small>
+        </div>
+        <div class="cake-touch-zone" id="cake-touch-zone" aria-label="Swipe across the cake to cut it">
+          <svg class="knife-trail" id="knife-trail" aria-hidden="true">
+            <path class="trail-shadow"></path><path class="trail-line"></path>
+          </svg>
+          <div class="cake-stage" id="cake-stage">
+            <div class="cake-candles" aria-hidden="true">
+              <button class="candle" type="button" aria-label="Blow out candle 2" aria-pressed="false"><span>2</span><i class="flame"></i><i class="smoke"></i></button>
+              <button class="candle" type="button" aria-label="Blow out candle 4" aria-pressed="false"><span>4</span><i class="flame"></i><i class="smoke"></i></button>
+            </div>
+            <div class="cake-top" aria-hidden="true"><span>♥</span><span>♥</span><span>♥</span></div>
+            <div class="cake-tier tier-top"><div class="cake-half left"></div><div class="cake-half right"></div></div>
+            <div class="cake-tier tier-middle"><div class="cake-half left"></div><div class="cake-half right"></div></div>
+            <div class="cake-tier tier-bottom"><div class="cake-half left"></div><div class="cake-half right"></div></div>
+            <div class="cake-plate" aria-hidden="true"></div>
+            <span class="cake-puff" aria-hidden="true">✦</span>
+          </div>
+        </div>
+        <p class="cake-message" id="cake-message" aria-live="polite"></p>
+        <button class="pill-button red-button next-cake-button" id="cake-next" type="button" data-go="4" hidden>Continue</button>
+      </div>
+    </section>
+
+    <section class="screen memories-screen" data-screen="4" aria-hidden="true" aria-labelledby="memories-title">
+      <div class="birthday-stickers" aria-hidden="true">
+        <span class="sticker sticker-one"><svg viewBox="0 0 64 64"><use href="#sticker-heart"></use></svg></span>
+        <span class="sticker sticker-two"><svg viewBox="0 0 64 64"><use href="#sticker-cake"></use></svg></span>
+        <span class="sticker sticker-three"><svg viewBox="0 0 64 64"><use href="#sticker-star"></use></svg></span>
+        <span class="sticker sticker-four"><svg viewBox="0 0 64 64"><use href="#sticker-balloon"></use></svg></span>
+      </div>
+      <div class="screen-inner memories-content">
+        <p class="eyebrow">A little collection of us</p>
+        <h1 id="memories-title">Our little memories</h1>
+        <div class="memory-carousel" id="memory-carousel" aria-label="Memory cards">
+          <button class="carousel-arrow previous" type="button" aria-label="Previous memory">‹</button>
+          <div class="memory-track" id="memory-track" tabindex="0">
+            <article class="memory-card" data-memory="0">
+              <span class="memory-card-index">01 / 05</span>
+              <span class="memory-card-mark" aria-hidden="true">✦</span>
+              <p class="memory-card-title"></p>
+              <p class="memory-card-copy"></p>
+            </article>
+            <article class="memory-card" data-memory="1">
+              <span class="memory-card-index">02 / 05</span>
+              <span class="memory-card-mark" aria-hidden="true">♥</span>
+              <p class="memory-card-title"></p>
+              <p class="memory-card-copy"></p>
+            </article>
+            <article class="memory-card" data-memory="2">
+              <span class="memory-card-index">03 / 05</span>
+              <span class="memory-card-mark" aria-hidden="true">∞</span>
+              <p class="memory-card-title"></p>
+              <p class="memory-card-copy"></p>
+            </article>
+            <article class="memory-card" data-memory="3">
+              <span class="memory-card-index">04 / 05</span>
+              <span class="memory-card-mark" aria-hidden="true">✧</span>
+              <p class="memory-card-title"></p>
+              <p class="memory-card-copy"></p>
+            </article>
+            <article class="memory-card" data-memory="4">
+              <span class="memory-card-index">05 / 05</span>
+              <span class="memory-card-mark" aria-hidden="true">♥</span>
+              <p class="memory-card-title"></p>
+              <p class="memory-card-copy"></p>
+            </article>
+          </div>
+          <button class="carousel-arrow next" type="button" aria-label="Next memory">›</button>
+        </div>
+        <div class="carousel-dots" id="carousel-dots" aria-label="Choose a memory"></div>
+        <p class="swipe-hint">Swipe or tap the arrows to look through them</p>
+        <button class="pill-button blue-button" type="button" data-go="5">One last surprise</button>
+      </div>
+    </section>
+
+    <section class="screen letter-screen" data-screen="5" aria-hidden="true" aria-labelledby="letter-title">
+      <div class="birthday-stickers" aria-hidden="true">
+        <span class="sticker sticker-one"><svg viewBox="0 0 64 64"><use href="#sticker-gift"></use></svg></span>
+        <span class="sticker sticker-two"><svg viewBox="0 0 64 64"><use href="#sticker-heart"></use></svg></span>
+        <span class="sticker sticker-three"><svg viewBox="0 0 64 64"><use href="#sticker-balloon"></use></svg></span>
+        <span class="sticker sticker-four"><svg viewBox="0 0 64 64"><use href="#sticker-cake"></use></svg></span>
+      </div>
+      <div class="ambient-floats letter-floats" aria-hidden="true">
+        <span>♥</span><span>✦</span><span>♥</span><span>✧</span><span>♥</span>
+      </div>
+      <div class="screen-inner letter-content" id="letter-content">
+        <p class="eyebrow">One last thing from my heart</p>
+        <h1 id="letter-title">A letter for you</h1>
+        <p class="envelope-prompt" id="envelope-prompt">I wrote something for you, Kanna.<br>Tap to unwrap it.</p>
+        <button class="envelope" id="envelope" type="button" aria-label="Tap to open your letter">
+          <span class="envelope-back"></span>
+          <span class="letter-preview"></span>
+          <span class="envelope-flap"></span>
+          <span class="envelope-front"></span>
+          <span class="heart-seal">♥</span>
+        </button>
+        <div class="letter-paper" id="letter-paper" aria-label="Birthday letter">
+          <span class="paper-roll" aria-hidden="true"></span>
+          <span class="paper-heart heart-one" aria-hidden="true">♥</span>
+          <span class="paper-heart heart-two" aria-hidden="true">♥</span>
+          <div class="letter-scroll" id="letter-scroll"><p id="typed-letter"></p><span class="typing-cursor" id="typing-cursor" aria-hidden="true"></span></div>
+          <div class="final-hearts" id="final-hearts" aria-hidden="true"></div>
+          <button class="replay-button" id="replay-letter" type="button" hidden>Read again</button>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
